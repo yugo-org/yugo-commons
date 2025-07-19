@@ -1,0 +1,3 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+  com.yugo.common.config.FeignConfig,\
+  com.yugo.common.config.JacksonConfig
