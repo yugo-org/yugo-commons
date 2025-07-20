@@ -9,9 +9,6 @@ public class WebClientConfig {
 
     @Bean
     public WebClient.Builder webClientBuilder() {
-        return WebClient.builder()
-                .baseUrl("http://localhost:8080") // Default, override in services
-                .defaultHeader("Accept", "application/json")
-                .defaultHeader("Content-Type", "application/json");
+        return WebClient.builder();
     }
 }

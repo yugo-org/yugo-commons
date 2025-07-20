@@ -7,36 +7,31 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(InvalidTokenException.class)
-    public ResponseEntity<ApiError> handleInvalidToken(InvalidTokenException ex) {
+    // Common exceptions for ALL services
+    @ExceptionHandler({
+            InvalidTokenException.class,
+            UnauthorizedException.class,
+            ApiException.class,
+            Exception.class
+    })
+    public ResponseEntity<ApiError> handleCommonExceptions(Exception ex) {
         ApiError error = new ApiError();
-        error.setMessage("Token validation failed");
-        return ResponseEntity.status(401).body(error);
-    }
 
-    @ExceptionHandler(Exception.class)
-    public ResponseEntity<ApiError> handleGeneralException(Exception ex) {
-        ApiError error = new ApiError();
+        if (ex instanceof InvalidTokenException) {
+            error.setMessage("Token validation failed");
+            return ResponseEntity.status(401).body(error);
+        }
+        else if (ex instanceof UnauthorizedException) {
+            error.setMessage("Unauthorized access");
+            return ResponseEntity.status(403).body(error);
+        }
+        else if (ex instanceof ApiException apiEx) {
+            error.setMessage(apiEx.getMessage());
+            return ResponseEntity.status(Integer.parseInt(apiEx.getErrorCode())).body(error);
+        }
+
+        // Fallback for unhandled exceptions
         error.setMessage("An unexpected error occurred");
         return ResponseEntity.status(500).body(error);
     }
-
-    @ExceptionHandler(UnauthorizedException.class)
-    public ResponseEntity<ApiError> handleUnauthorizedException(UnauthorizedException ex) {
-        ApiError error = new ApiError();
-        error.setMessage("Unauthorized access");
-        return ResponseEntity.status(403).body(error);
-    }
-
-    @ExceptionHandler(ApiException.class)
-    public ResponseEntity<ApiError> handleApiException(ApiException ex) {
-        ApiError error = new ApiError();
-        error.setMessage(ex.getMessage());
-        return ResponseEntity.status(Integer.parseInt(ex.getErrorCode())).body(error);
-    }
-
-
-
-
-
 }
