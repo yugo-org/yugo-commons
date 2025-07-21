@@ -1,10 +1,13 @@
 package com.yugo.common.dto.auth;
 
-import lombok.Builder;
-import lombok.Data;
+import lombok.*;
+
 import java.util.UUID;
 
-@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Getter
+@Setter
 @Builder
 public class UserValidationResponse {
     private UUID userId;
