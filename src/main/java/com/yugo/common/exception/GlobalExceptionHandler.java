@@ -23,7 +23,7 @@ public class GlobalExceptionHandler {
         }
         else if (ex instanceof UnauthorizedException) {
             error.setMessage("Unauthorized access");
-            return ResponseEntity.status(403).body(error);
+            return ResponseEntity.status(401).body(error);
         }
         else if (ex instanceof ApiException apiEx) {
             error.setMessage(apiEx.getMessage());
