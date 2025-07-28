@@ -1,6 +1,7 @@
 package com.yugo.common.exception;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -11,8 +12,10 @@ public class GlobalExceptionHandler {
     @ExceptionHandler({
             InvalidTokenException.class,
             UnauthorizedException.class,
+            BadCredentialsException.class,
             ApiException.class,
             Exception.class
+
     })
     public ResponseEntity<ApiError> handleCommonExceptions(Exception ex) {
         ApiError error = new ApiError();
@@ -29,6 +32,11 @@ public class GlobalExceptionHandler {
             error.setMessage(apiEx.getMessage());
             return ResponseEntity.status(Integer.parseInt(apiEx.getErrorCode())).body(error);
         }
+        else if ( ex instanceof BadCredentialsException badCredentialsEx) {
+            error.setMessage("Invalid credentials provided");
+            return ResponseEntity.status(401).body(error);
+        }
+
 
         // Fallback for unhandled exceptions
         error.setMessage("An unexpected error occurred");

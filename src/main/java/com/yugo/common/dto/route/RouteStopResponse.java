@@ -10,6 +10,7 @@ import java.util.UUID;
 public class RouteStopResponse {
     private UUID routeId;
     private UUID stopId;
+    private String stopName;
     private Integer sequence;
     private BigDecimal distanceFromStart;
 }
