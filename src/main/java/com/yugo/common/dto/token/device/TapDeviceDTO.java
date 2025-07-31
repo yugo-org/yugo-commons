@@ -13,7 +13,7 @@ public class TapDeviceDTO {
     private UUID id;
     private String deviceId;
     private String deviceName;
-    private UUID busId;
+    private UUID vehicleId;
     private String publicKey;
     private String curveType;
     private int keyVersion;

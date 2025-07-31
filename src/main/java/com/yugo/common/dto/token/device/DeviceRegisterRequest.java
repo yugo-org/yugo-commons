@@ -32,7 +32,7 @@ public class DeviceRegisterRequest {
     private String curveType;
 
     @Schema(description = "Associated bus ID", required = true, example = "fabd0bad-231d-42e6-8d8c-af91404ae098")
-    private String busId;
+    private String vehicleId;
 
 
 
