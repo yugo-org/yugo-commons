@@ -25,5 +25,4 @@ public class TransactionDto {
     private TransactionStatus status;
     private Instant createdAt;
     private String paymentUrl; // For Khalti
-
 }
