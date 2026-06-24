@@ -43,6 +43,15 @@ public class RouteResponse {
     )
     private BigDecimal baseFare;
 
+    @Schema(description = "Fare mode: FLAT or DISTANCE", example = "DISTANCE")
+    private String fareMode;
+
+    @Schema(description = "Fixed fare when fareMode=FLAT (NPR)", example = "25.00")
+    private BigDecimal flatFare;
+
+    @Schema(description = "Per-km rate when fareMode=DISTANCE (NPR/km)", example = "2.50")
+    private BigDecimal farePerKm;
+
     @Schema(
             description = "Route polyline as GeoJSON LineString geometry — use with Leaflet/Mapbox to draw the route on a map",
             example = "{\"type\":\"LineString\",\"coordinates\":[[85.38,27.67],[85.31,27.70]]}"
