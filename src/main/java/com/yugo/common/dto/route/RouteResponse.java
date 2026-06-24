@@ -43,5 +43,9 @@ public class RouteResponse {
     )
     private BigDecimal baseFare;
 
-
+    @Schema(
+            description = "Route polyline as GeoJSON LineString geometry — use with Leaflet/Mapbox to draw the route on a map",
+            example = "{\"type\":\"LineString\",\"coordinates\":[[85.38,27.67],[85.31,27.70]]}"
+    )
+    private String path;
 }

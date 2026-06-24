@@ -31,6 +31,15 @@ public class JwtUtils {
         return UUID.fromString(parseToken(token).getSubject());
     }
 
+    public static String getRoleFromToken(String token) {
+        return parseToken(token).get("role", String.class);
+    }
+
+    public static UUID getOrgIdFromToken(String token) {
+        String orgId = parseToken(token).get("org_id", String.class);
+        return orgId != null ? UUID.fromString(orgId) : null;
+    }
+
     public static Claims parseToken(String token) {
         return Jwts.parser()
                 .verifyWith(key)

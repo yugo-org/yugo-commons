@@ -25,6 +25,9 @@ public class VehicleCreateDTO {
     private Integer capacity;
 
     private FuelType fuelType;
+
+    /** For org fleet vehicles. Mutually exclusive with ownerUserId (set by controller from JWT if null). */
+    private java.util.UUID orgId;
 }
 
 

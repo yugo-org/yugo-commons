@@ -31,4 +31,6 @@ public class VehicleDTO {
     private UUID currentAssignmentId;
     private Instant createdAt;
     private Instant updatedAt;
+    private UUID orgId;
+    private UUID ownerUserId;
 }
