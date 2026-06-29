@@ -1,6 +1,5 @@
 package com.yugo.common.dto.auth;
 
-import com.yugo.common.enums.UserVerificationStatus;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -18,8 +17,9 @@ public class UserResponse {
     private String phone;
     private String role;
     private String userType;
-    private UserVerificationStatus userVerificationStatus;
+    private String kycStatus;
+    private boolean phoneVerified;
+    private boolean emailVerified;
     private boolean isActive;
-
 
 }
