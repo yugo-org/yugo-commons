@@ -57,4 +57,6 @@ public class RouteResponse {
             example = "{\"type\":\"LineString\",\"coordinates\":[[85.38,27.67],[85.31,27.70]]}"
     )
     private String path;
+
+    private Boolean isActive;
 }
