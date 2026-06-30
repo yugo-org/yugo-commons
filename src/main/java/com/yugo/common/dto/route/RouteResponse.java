@@ -59,4 +59,6 @@ public class RouteResponse {
     private String path;
 
     private Boolean isActive;
+
+    private Integer stopCount;
 }

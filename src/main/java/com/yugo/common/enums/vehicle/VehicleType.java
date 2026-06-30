@@ -2,8 +2,9 @@ package com.yugo.common.enums.vehicle;
 
 public enum VehicleType {
     BUS,
-    MINIBUS,
-    ELECTRIC_BUS,
-    VAN,
-    MINIVAN
+    HIACE,
+    MICROBUS,
+    TEMPO,
+    SAFA_TEMPO,
+    ELECTRIC_BUS
 }

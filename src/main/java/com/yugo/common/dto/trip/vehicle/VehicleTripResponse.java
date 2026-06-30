@@ -3,7 +3,6 @@ package com.yugo.common.dto.trip.vehicle;
 import com.yugo.common.enums.vehicle.VehicleTripStatus;
 import lombok.*;
 
-import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.util.UUID;
 
@@ -15,11 +14,11 @@ import java.util.UUID;
 public class VehicleTripResponse {
     private UUID tripId;
     private UUID vehicleId;
-    private UUID operatorId;
+    private UUID driverId;
+    private UUID conductorId;
     private UUID routeId;
     private UUID assignmentId;
     private VehicleTripStatus status;
-    private OffsetDateTime scheduledStart;
     private OffsetDateTime actualStart;
     private OffsetDateTime actualEnd;
     private UUID currentStopId;
