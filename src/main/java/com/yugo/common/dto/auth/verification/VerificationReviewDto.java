@@ -8,10 +8,7 @@ import java.util.UUID;
 @Data
 public class VerificationReviewDto {
     @NotNull
-    private UUID adminId;
-
-    @NotNull
-    private Boolean approved;
+    private boolean approved;
 
     private String remarks;
 }
