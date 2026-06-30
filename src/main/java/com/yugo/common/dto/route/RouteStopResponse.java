@@ -12,6 +12,8 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 public class RouteStopResponse {
+    private UUID routeId;
+    private String routeCode;
     private UUID stopId;
     private String stopCode;
     private String stopName;
