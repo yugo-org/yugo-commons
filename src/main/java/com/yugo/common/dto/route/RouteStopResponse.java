@@ -14,6 +14,7 @@ import java.util.UUID;
 public class RouteStopResponse {
     private UUID routeId;
     private String routeCode;
+    private String operatorName;
     private UUID stopId;
     private String stopCode;
     private String stopName;
