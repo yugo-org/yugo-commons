@@ -8,6 +8,8 @@ Shared Java library for the Yugo microservices: DTOs, enums, error handling and 
 ![Maven](https://img.shields.io/badge/Maven-C71A36?logo=apachemaven&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
+[Yugo overview](https://github.com/yugo-org) · [Architecture](https://github.com/yugo-org#architecture) · [Run the platform](https://github.com/yugo-org/yugo-infra)
+
 ## What it does
 
 A library jar (`com.yugo:common:0.0.1-SNAPSHOT`), not a runnable service. It keeps the request/response contracts consistent across [yugo-auth](https://github.com/yugo-org/yugo-auth), [yugo-route](https://github.com/yugo-org/yugo-route), [yugo-token](https://github.com/yugo-org/yugo-token), [yugo-trip](https://github.com/yugo-org/yugo-trip), [yugo-wallet](https://github.com/yugo-org/yugo-wallet) and [yugo-analytics](https://github.com/yugo-org/yugo-analytics).
